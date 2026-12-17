@@ -1,6 +1,6 @@
 # BIO 3 Microbiology: Getting Started module
 
-Pages for Canvas, hosted on GitHub Pages. Start at `page1-meet-dr-h.html`.
+Pages for Canvas, hosted on GitHub Pages. Start at `page0-start-here.html`.
 
 ## Before sharing with students
 - Search for "coming soon" in pages 1, 2, and 4 and add office hours and room.
