@@ -1,9 +1,155 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>BIO 3 Microbiology</title></head>
-<body style="font-family: 'Times New Roman', Times, serif; color: #000; max-width: 700px; margin: 40px auto; padding: 0 20px; font-size: 1.2em;">
-<h1>BIO 3 Microbiology</h1>
-<h2>Modules</h2>
-<ul>
-<li><a href="getting-started/page0-start-here.html">Getting Started</a></li>
-</ul>
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microbiology Modules</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Course index. Tokens and tile styles copied from the BIO 112 index. */
+:root{
+  --bg:#f2f5f8; --surface:#ffffff; --surface-2:#e8eef4; --ink:#14223a; --muted:#53657b; --line:#d3dde7;
+  --arrow:#1683cc; --arrow-soft:#dcecf9; --game:#7c5cc4; --game-soft:#ede7fa; --gn-edge:#c2185b;
+  --f-display:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --f-body:'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --f-mono:'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Menlo, monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d151f; --surface:#152232; --surface-2:#1c2c3e; --ink:#e7eef7; --muted:#a0b3c7; --line:#2b3e53;
+    --arrow:#4aa9ee; --arrow-soft:#173450; --game:#ad96f2; --game-soft:#2a2547; --gn-edge:#f48fb6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d151f; --surface:#152232; --surface-2:#1c2c3e; --ink:#e7eef7; --muted:#a0b3c7; --line:#2b3e53;
+  --arrow:#4aa9ee; --arrow-soft:#173450; --game:#ad96f2; --game-soft:#2a2547; --gn-edge:#f48fb6;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:18px; line-height:1.55}
+.wrap{max-width:1000px; margin:0 auto; padding:28px 16px 60px}
+h1,h2,h3{font-family:var(--f-display); margin:0; letter-spacing:-.01em; text-wrap:balance}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--arrow); margin-bottom:8px; font-weight:600}
+.hero h1{font-size:clamp(36px,6vw,54px); line-height:1.02; font-weight:800}
+.hero p{color:var(--muted); font-size:19px; margin-top:10px; max-width:52ch}
+section{margin-top:40px}
+.sec-title{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid var(--line)}
+.sec-title h2{font-size:28px}
+.sec-title p{color:var(--muted); font-size:17px}
+.sub{font:600 13px var(--f-mono); text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:16px 0 8px}
+.cards{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tile{display:flex; flex-direction:column; gap:4px; background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r); padding:16px; text-decoration:none; color:var(--ink); transition:border-color .15s, transform .15s}
+a.tile:hover{border-color:var(--arrow); transform:translateY(-2px)}
+a.tile:focus-visible{outline:3px solid var(--arrow); outline-offset:2px}
+.tile .t{font-family:var(--f-display); font-weight:700; font-size:21px; line-height:1.2}
+.tile .d{color:var(--muted); font-size:17px}
+.tag{align-self:flex-start; font:600 12.5px var(--f-mono); text-transform:uppercase; letter-spacing:.05em; padding:3px 10px; border-radius:999px; background:var(--arrow-soft); color:var(--arrow)}
+.tag.game{background:var(--game-soft); color:var(--game)}
+.tag.quiz{background:var(--surface-2); color:var(--muted)}
+.tile.soon{background:var(--surface-2); border-style:dashed; color:var(--muted)}
+.tile.soon .tag{background:var(--surface); color:var(--muted)}
+/* Tabs */
+.tabs{display:flex; flex-wrap:wrap; gap:8px; margin-top:28px}
+.tabs button{font:700 17px var(--f-display); padding:10px 18px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
+.tabs button:hover{border-color:var(--arrow)}
+.tabs button:focus-visible{outline:3px solid var(--arrow); outline-offset:2px}
+.tabs button[aria-selected="true"]{background:var(--arrow); border-color:var(--arrow); color:#fff}
+section[role="tabpanel"]{margin-top:24px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">MSMU Microbiology &bull; Spring 2027</div>
+    <h1>Course modules 🧫</h1>
+    <p>Pick a tab to see the modules for each unit.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Course units">
+    <button role="tab" id="tab-intro" aria-controls="panel-intro" aria-selected="false" tabindex="-1">Intro</button>
+    <button role="tab" id="tab-unit1" aria-controls="panel-unit1" aria-selected="false" tabindex="-1">Unit 1</button>
+    <button role="tab" id="tab-unit2" aria-controls="panel-unit2" aria-selected="false" tabindex="-1">Unit 2</button>
+    <button role="tab" id="tab-unit3" aria-controls="panel-unit3" aria-selected="false" tabindex="-1">Unit 3</button>
+    <button role="tab" id="tab-unit4" aria-controls="panel-unit4" aria-selected="false" tabindex="-1">Unit 4</button>
+  </div>
+
+  <section role="tabpanel" id="panel-intro" aria-labelledby="tab-intro">
+    <div class="sec-title"><h2>Getting Started</h2><p>Read these before your first class</p></div>
+    <div class="cards">
+      <a class="tile" href="getting-started/page0-start-here.html"><span class="tag">Learn</span><span class="t">Start Here</span><span class="d">How the intro module works and where everything is.</span></a>
+      <a class="tile" href="getting-started/page1-meet-dr-h.html"><span class="tag">Learn</span><span class="t">Meet Dr. H</span><span class="d">Who's teaching you this semester.</span></a>
+      <a class="tile" href="getting-started/page2-syllabus.html"><span class="tag">Learn</span><span class="t">Syllabus Highlights</span><span class="d">Grading, policies, and course goals, summarized.</span></a>
+      <a class="tile" href="getting-started/page3-calendar.html"><span class="tag">Learn</span><span class="t">Course Calendar</span><span class="d">The full semester schedule and what's due when.</span></a>
+      <a class="tile" href="getting-started/page4-how-to-succeed.html"><span class="tag">Learn</span><span class="t">How to Succeed</span><span class="d">What actually works in this class.</span></a>
+      <a class="tile" href="getting-started/page5-syllabus-quiz.html"><span class="tag quiz">Quiz</span><span class="t">Syllabus Quiz</span><span class="d">Due Friday, January 15 at 11:59 PM.</span></a>
+    </div>
+  </section>
+  <section role="tabpanel" id="panel-unit1" aria-labelledby="tab-unit1" hidden>
+    <div class="sec-title"><h2>Unit 1: Foundations</h2><p>Midterm 1 covers Ch 1, 2, 4, 5, 6</p></div>
+    <div class="cards">
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">The Microbial World and You</span><span class="d">Chapter 1. What microbes are and why they matter.</span></div>
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">Chemical Principles</span><span class="d">Chapter 2. The chemistry you need for the rest of the course.</span></div>
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">Prokaryotic and Eukaryotic Cells</span><span class="d">Chapter 4. How bacterial cells compare to ours.</span></div>
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">Microbial Metabolism</span><span class="d">Chapter 5. How microbes get energy, including respiration.</span></div>
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">Microbial Growth</span><span class="d">Chapter 6. What microbes need to grow, and how they grow.</span></div>
+    </div>
+  </section>
+  <section role="tabpanel" id="panel-unit2" aria-labelledby="tab-unit2" hidden>
+    <div class="sec-title"><h2>Unit 2: Control, Drugs, and Bacteria</h2><p>Midterm 2 covers Ch 7, 20, 10, 11</p></div>
+    <div class="cards">
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">The Control of Microbial Growth</span><span class="d">Chapter 7. Killing and slowing microbes outside the body.</span></div>
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">Antimicrobial Drugs</span><span class="d">Chapter 20. How antibiotics and other drugs work.</span></div>
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">Classification of Microorganisms</span><span class="d">Chapter 10. How microbes are named and grouped.</span></div>
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">The Prokaryotes</span><span class="d">Chapter 11. The major groups of bacteria.</span></div>
+    </div>
+  </section>
+  <section role="tabpanel" id="panel-unit3" aria-labelledby="tab-unit3" hidden>
+    <div class="sec-title"><h2>Unit 3: Eukaryotes, Viruses, and Disease</h2><p>Midterm 3 covers Ch 12, 13, 14, 15</p></div>
+    <div class="cards">
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">The Eukaryotes</span><span class="d">Chapter 12. Fungi, protozoa, algae, and helminths.</span></div>
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">Viruses, Viroids, and Prions</span><span class="d">Chapter 13. What viruses are and how they multiply.</span></div>
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">Principles of Disease and Epidemiology</span><span class="d">Chapter 14. How diseases start and spread.</span></div>
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">Microbial Mechanisms of Pathogenicity</span><span class="d">Chapter 15. How microbes cause disease.</span></div>
+    </div>
+  </section>
+  <section role="tabpanel" id="panel-unit4" aria-labelledby="tab-unit4" hidden>
+    <div class="sec-title"><h2>Unit 4: Immunity and Presentations</h2><p>Quiz 7 and the final cover Ch 16, 17, 18</p></div>
+    <div class="cards">
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">Innate Immunity</span><span class="d">Chapter 16. Your body's built-in defenses.</span></div>
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">Adaptive Immunity</span><span class="d">Chapter 17. Antibodies, T cells, and immune memory.</span></div>
+      <div class="tile soon"><span class="tag">Coming soon</span><span class="t">Vaccines</span><span class="d">Chapter 18. How vaccines train the immune system.</span></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function show(id, focus) {
+    tabs.forEach(function (t) {
+      var on = t.id === 'tab-' + id;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) t.focus();
+    });
+  }
+  tabs.forEach(function (t, i) {
+    var id = t.id.slice(4);
+    t.addEventListener('click', function () { show(id); history.replaceState(null, '', '#' + id); });
+    t.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+      if (n === null) return;
+      var next = tabs[(n + tabs.length) % tabs.length];
+      next.click(); next.focus(); e.preventDefault();
+    });
+  });
+  var start = location.hash.slice(1);
+  show(document.getElementById('tab-' + start) ? start : 'intro');
+})();
+</script>
+</body>
+</html>
