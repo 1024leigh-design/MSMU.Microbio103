@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Calendar | BIO 3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap');
+  :root {
+    --teal:#00B4B4; --coral:#FF6B6B; --yellow:#FFD93D; --purple:#9B59B6;
+    --dark:#1a1a2e; --light-bg:#f0fafa;
+    --u1:#00B4B4; --u2:#9B59B6; --u3:#E67E22; --u4:#E74C3C; --u5:#2874A6;
+    --u1f:#a8e6e6; --u2f:#d5b8f0; --u3f:#f5c98a; --u4f:#f5a9a2; --u5f:#a9d0e8;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Nunito Sans',sans-serif; background:var(--light-bg); color:var(--dark); }
+  .hero { background:linear-gradient(135deg,#9B59B6 0%,#6C3483 50%,#00B4B4 100%); padding:36px 20px 52px; text-align:center; }
+  .gcc-badge { display:inline-block; background:rgba(255,255,255,0.2); color:white; font-family:'Nunito',sans-serif; font-weight:700; font-size:0.78em; letter-spacing:2px; text-transform:uppercase; padding:5px 14px; border-radius:20px; margin-bottom:14px; border:1px solid rgba(255,255,255,0.3); }
+  .hero h1 { font-family:'Nunito',sans-serif; font-weight:900; font-size:clamp(1.8em,4vw,2.6em); color:white; margin-bottom:6px; }
+  .hero .subtitle { color:rgba(255,255,255,0.9); font-size:0.95em; font-weight:600; }
+  .content { max-width:920px; margin:-26px auto 40px; padding:0 16px; position:relative; z-index:2; }
+  .card { background:white; border-radius:18px; padding:24px; box-shadow:0 8px 30px rgba(0,0,0,0.08); margin-bottom:20px; }
+  .section-title { font-family:'Nunito',sans-serif; font-weight:800; font-size:1.15em; color:var(--dark); margin-bottom:14px; display:flex; align-items:center; gap:10px; }
+  .section-title::after { content:''; flex:1; height:3px; background:linear-gradient(to right,var(--purple),transparent); border-radius:2px; }
+  a { color:var(--teal); font-weight:600; }
+
+  /* ── WEEKLY UPDATE + QUICK ANSWERS (merged) ── */
+  .update-card { background:#fafafa; border:1px solid #e8e8e8; border-radius:18px; padding:24px; margin-bottom:20px; box-shadow:0 4px 16px rgba(0,0,0,0.06); }
+  .update-header-center { text-align:center; margin-bottom:16px; }
+  .update-header-center h2 { font-family:'Nunito',sans-serif; font-weight:900; font-size:1.2em; color:var(--dark); margin-bottom:8px; }
+  .freshness-badge { display:inline-flex; align-items:center; gap:6px; font-size:0.76em; color:#666; font-weight:700; background:white; border:1px solid #e0e0e0; border-radius:20px; padding:4px 14px; }
+  .freshness-badge::before { content:''; width:7px; height:7px; border-radius:50%; background:#27AE60; display:inline-block; }
+  .update-days { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .update-day { border-radius:12px; padding:16px; border:1px solid #e8e8e8; background:white; }
+  .ud-date { font-family:'Nunito',sans-serif; font-weight:800; font-size:0.95em; color:var(--dark); margin-bottom:2px; }
+  .ud-wk { font-size:0.72em; color:#aaa; margin-bottom:10px; text-transform:uppercase; letter-spacing:1px; }
+  .ud-row { display:flex; gap:8px; align-items:flex-start; font-size:0.82em; margin-bottom:6px; line-height:1.4; color:#444; }
+  .ud-icon { flex-shrink:0; }
+  .ud-chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+  .ud-chip { padding:2px 9px; border-radius:6px; font-size:0.76em; font-weight:700; }
+  .chip-exam { background:#fde8e8; color:#c0392b; border:1px solid #f5c6c6; }
+  .chip-quiz { background:#fef9e7; color:#7d6608; border:1px solid #f9e79f; }
+  .chip-due  { background:#eaf4fb; color:#1a5276; border:1px solid #aed6f1; }
+  .chip-unknown { background:#eafaf1; color:#117864; border:1px solid #a3e4c9; }
+  .chip-none { background:#f0f0f0; color:#aaa; border:1px solid #e0e0e0; }
+
+  .update-divider { height:1px; background:#e5e5e5; margin:20px 0; }
+  .faq-columns { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .faq-col { background:white; border-radius:12px; padding:14px 16px; border-top:4px solid #ccc; border:1px solid #eee; border-top-width:4px; }
+  .faq-col-title { font-family:'Nunito',sans-serif; font-weight:800; font-size:0.85em; color:var(--dark); margin-bottom:10px; }
+  .faq-item { padding:8px 0; border-top:1px solid #f0f0f0; }
+  .faq-item:first-of-type { border-top:none; padding-top:0; }
+  .faq-q { font-size:0.7em; color:#999; font-weight:700; text-transform:uppercase; letter-spacing:0.3px; margin-bottom:4px; }
+  .faq-a { font-family:'Nunito',sans-serif; font-weight:800; font-size:0.85em; color:var(--dark); line-height:1.3; margin-bottom:2px; }
+  .faq-a.faq-none { color:#bbb; font-weight:700; font-style:italic; }
+  .faq-date { font-size:0.75em; color:#999; font-weight:700; }
+
+  /* ── CALENDAR HOVER TOOLTIP ── */
+  .cal-tooltip { display:none; position:fixed; z-index:100; background:#1a1a2e; color:white; border-radius:10px; padding:12px 16px; font-size:0.8em; line-height:1.55; max-width:260px; pointer-events:none; box-shadow:0 8px 24px rgba(0,0,0,0.3); }
+  .cal-tooltip strong { display:block; font-family:'Nunito',sans-serif; font-weight:800; margin-bottom:2px; }
+  .cal-tooltip .ct-weeks { opacity:0.65; font-size:0.9em; margin-bottom:6px; display:block; }
+
+  .unit-legend { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .ul-item { display:flex; align-items:center; gap:6px; font-size:0.78em; font-weight:600; color:#444; }
+  .ul-dot { width:12px; height:12px; border-radius:3px; flex-shrink:0; }
+
+  /* ── MONTHLY CALENDAR GRID ── */
+  .cal-grids { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .month-grid { border-radius:12px; overflow:hidden; border:1px solid #e8e8e8; }
+  .month-header { padding:8px 12px; font-family:'Nunito',sans-serif; font-weight:800; font-size:0.82em; background:#f5f5f5; color:var(--dark); }
+  .month-days { display:grid; grid-template-columns:repeat(7,1fr); }
+  .day-head { padding:4px 2px; text-align:center; font-size:0.58em; font-weight:700; color:#aaa; background:#fafafa; }
+  .day-cell { aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:0.63em; font-weight:700; }
+  .day-cell.empty { background:white; }
+  .day-cell.u1 { background:var(--u1); color:white; }
+  .day-cell.u2 { background:var(--u2); color:white; }
+  .day-cell.u3 { background:var(--u3); color:white; }
+  .day-cell.u4 { background:var(--u4); color:white; }
+  .day-cell.u5 { background:var(--u5); color:white; }
+  .day-cell.blank-after { background:white; color:#e8e8e8; }
+  .day-cell.u1f { background:var(--u1f); color:#006060; }
+  .day-cell.u2f { background:var(--u2f); color:#5a2e8a; }
+  .day-cell.u3f { background:var(--u3f); color:#7a4410; }
+  .day-cell.u4f { background:var(--u4f); color:#8a1a10; }
+  .day-cell.u5f { background:var(--u5f); color:#3a1a6a; }
+  .day-cell.closed-day { background:#efefef; color:#bbb; }
+  .day-cell.finals-day { background:#2c3e6e; color:white; }
+  .day-cell.pre-sem { background:#f9f9f9; color:#ccc; }
+  .day-cell.exam-ring { outline:2px solid #e2b900; outline-offset:-2px; }
+  .day-cell.hoverable { cursor:help; }
+
+  /* ── DAY PLANNER ── */
+  .pf-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; align-items:center; }
+  .pf-label { font-size:0.8em; font-weight:700; color:#888; margin-right:2px; }
+  .pf-chip { display:flex; align-items:center; gap:5px; font-size:0.8em; font-weight:700; cursor:pointer; padding:5px 12px; border-radius:20px; border:2px solid #ddd; background:white; color:#666; transition:all 0.2s; user-select:none; }
+  .pf-chip.active { border-color:var(--purple); background:#f5eeff; color:var(--purple); }
+  .date-range { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:14px; justify-content:flex-end; }
+  .date-range label { font-size:0.8em; font-weight:700; color:#888; }
+  .date-range input { padding:5px 10px; border:2px solid #ddd; border-radius:8px; font-size:0.8em; font-family:'Nunito Sans',sans-serif; color:var(--dark); }
+  .date-range button { padding:5px 14px; background:var(--purple); color:white; border:none; border-radius:8px; font-family:'Nunito',sans-serif; font-weight:700; font-size:0.8em; cursor:pointer; }
+  .date-range .reset-btn { background:#aaa; }
+  .week-planner-row { display:grid; grid-template-columns:58px 1fr; gap:10px; margin-bottom:12px; align-items:stretch; }
+  .wk-num { font-family:'Nunito',sans-serif; font-weight:900; font-size:0.72em; color:white; border-radius:8px; padding:8px 3px; text-align:center; line-height:1.35; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .wk-num .wk-big { font-size:1.3em; line-height:1; margin-top:1px; }
+  .week-days-wrap { display:flex; background:white; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,0.07); overflow:hidden; }
+  .week-days-wrap.single { display:block; }
+  .day-divider { width:1px; background:#eee; flex-shrink:0; margin:12px 0; }
+  .day-card { flex:1; background:white; padding:14px; cursor:pointer; border-left:4px solid #ddd; transition:background 0.15s; min-width:0; }
+  .day-card:hover { background:#fafbff; }
+  .day-card.closed-card { border-left-color:#ccc; background:#f9f9f9; cursor:default; }
+  .day-card.closed-card:hover { background:#f9f9f9; }
+  .dc-date { font-family:'Nunito',sans-serif; font-weight:800; font-size:0.88em; margin-bottom:2px; }
+  .dc-ch { font-size:0.74em; color:#999; font-weight:700; margin-bottom:6px; }
+  .dc-topic { font-size:0.78em; color:#666; margin-bottom:6px; line-height:1.35; }
+  .dc-chips { display:flex; flex-wrap:wrap; gap:3px; }
+  .dc-expand { display:none; margin-top:10px; padding-top:10px; border-top:1px solid #f0f0f0; }
+  .dc-expand.open { display:block; }
+  .exp-row { display:flex; gap:8px; margin-bottom:6px; font-size:0.79em; line-height:1.45; color:#444; }
+  .exp-icon { flex-shrink:0; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:6px; font-size:0.78em; font-weight:700; }
+  .b-exam { background:#fde8e8; color:#c0392b; }
+  .b-quiz { background:#fef9e7; color:#7d6608; }
+  .b-due  { background:#eaf4fb; color:#1a5276; }
+  .b-unknown { background:#eafaf1; color:#117864; }
+  .b-none { background:#f0f0f0; color:#aaa; }
+  .d-hidden { display:none !important; }
+
+  /* ── FULL SCHEDULE ── */
+  .sched-tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  .sched-tab { padding:9px 14px; border:none; border-radius:10px 10px 0 0; font-family:'Nunito',sans-serif; font-weight:700; font-size:0.8em; cursor:pointer; background:#e8e8e8; color:#666; transition:all 0.2s; }
+  .sched-tab.active { background:white; color:var(--purple); }
+  .sched-panel { display:none; background:white; border-radius:0 14px 14px 14px; padding:20px; box-shadow:0 6px 24px rgba(0,0,0,0.08); margin-bottom:20px; }
+  .sched-panel.active { display:block; }
+  .sched-rows { display:flex; flex-direction:column; gap:8px; }
+  .week-divider { display:flex; justify-content:space-between; align-items:center; background:#f6f6f6; border-left:4px solid #ccc; border-radius:8px; padding:8px 14px; margin:18px 0 8px; }
+  .week-divider:first-child { margin-top:0; }
+  .wd-week { font-family:'Nunito',sans-serif; font-weight:800; font-size:0.84em; color:var(--dark); }
+  .wd-dates { font-size:0.76em; color:#999; font-weight:700; }
+  .sched-row { display:grid; gap:10px; border-radius:10px; padding:12px 16px; border-left:4px solid #ddd; font-size:0.84em; align-items:center; }
+  .lec-row { grid-template-columns:70px 1fr auto; background:#fafafa; }
+  .lab-row { grid-template-columns:70px 1fr; background:#f0fafa; border-left-color:var(--teal); }
+  .combo-row { grid-template-columns:70px 1fr; background:#fafafa; }
+  .combo-lab-block { margin-top:6px; padding-top:6px; border-top:1px dashed #e0e0e0; font-size:0.9em; color:#444; }
+  .eq-row  { grid-template-columns:auto 1fr; }
+  .eq-badge { width:34px; height:34px; border-radius:10px; color:white; font-family:'Nunito',sans-serif; font-weight:900; font-size:0.85em; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .closed-srow { background:#f5f5f5; color:#aaa; border-left-color:#ddd !important; }
+  .sr-date { line-height:1.25; }
+  .sr-day { font-family:'Nunito',sans-serif; font-weight:900; font-size:0.95em; color:var(--dark); display:block; }
+  .sr-datenum { font-size:0.74em; color:#aaa; font-weight:700; display:block; }
+  .sr-topic { line-height:1.4; }
+  .sr-ch { font-size:0.82em; color:#888; }
+  .sr-badges { display:flex; flex-wrap:wrap; gap:4px; }
+
+  @media(max-width:600px){
+    .update-days,.cal-grids{grid-template-columns:1fr;}
+    .faq-columns{grid-template-columns:1fr;}
+    .week-planner-row{grid-template-columns:46px 1fr;}
+    .week-days-wrap{flex-direction:column;}
+    .day-divider{width:auto; height:1px; margin:0 12px;}
+    .lec-row{grid-template-columns:56px 1fr;}
+    .lec-row .sr-badges{grid-column:1/-1;}
+    .combo-row{grid-template-columns:56px 1fr;}
+    .lab-row{grid-template-columns:56px 1fr;}
+    .date-range{justify-content:flex-start;}
+  }
+</style>
+<style id="modnav-css">
+  .modnav { max-width: 860px; margin: 10px auto 36px; padding: 0 16px; font-family: 'Nunito', 'Nunito Sans', sans-serif; clear: both; }
+  .modnav-card { background: white; border-radius: 18px; padding: 18px 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.10); }
+  .modnav-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .modnav-label { font-weight: 800; font-size: 0.8em; letter-spacing: 1.5px; text-transform: uppercase; color: #007a7a; }
+  .modnav-count { font-weight: 700; font-size: 0.85em; color: #777; }
+  .modnav-bar { height: 6px; border-radius: 3px; background: #e6f4f4; margin-bottom: 14px; overflow: hidden; }
+  .modnav-bar span { display: block; height: 100%; background: linear-gradient(to right, #00B4B4, #9B59B6); border-radius: 3px; }
+  .modnav-pages { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .modnav-pages a { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 20px; border: 2px solid #cfeeee; background: #f4fbfb; color: #1a1a2e; font-weight: 700; font-size: 0.8em; text-decoration: none; transition: transform .15s, border-color .15s; }
+  .modnav-pages a:hover { transform: translateY(-2px); border-color: #00B4B4; }
+  .modnav-pages a .n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #00B4B4; color: white; font-size: 0.78em; }
+  .modnav-pages a.here { background: linear-gradient(135deg, #00B4B4, #9B59B6); border-color: transparent; color: white; }
+  .modnav-pages a.here .n { background: white; color: #007a7a; }
+  .modnav-btns { display: flex; justify-content: space-between; gap: 12px; }
+  .modnav-btn { flex: 1; display: flex; flex-direction: column; padding: 12px 18px; border-radius: 14px; text-decoration: none; font-weight: 800; transition: transform .15s, box-shadow .15s; }
+  .modnav-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+  .modnav-btn small { font-weight: 700; font-size: 0.75em; opacity: .85; letter-spacing: 1px; text-transform: uppercase; }
+  .modnav-btn.prev { background: #f0fafa; color: #007a7a; border: 2px solid #cfeeee; text-align: left; }
+  .modnav-btn.next { background: linear-gradient(135deg, #00B4B4, #9B59B6); color: white; text-align: right; }
+  .modnav-btn.ghost { visibility: hidden; }
+  @media (max-width: 560px) { .modnav-btns { flex-direction: column-reverse; } .modnav-btn.ghost { display: none; } }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="gcc-badge">BIO 3 Microbiology &bull; Spring 2027</div>
+  <h1>Course Calendar</h1>
+  <p class="subtitle">What's coming, what's due, and how to stay ahead</p>
+</div>
+<div class="content">
+
+<!-- THIS WEEK'S UPDATE + QUICK ANSWERS (merged) -->
+<div class="update-card" id="weeklyUpdate">
+  <div class="update-header-center">
+    <h2>This Week's Update</h2>
+    <span class="freshness-badge" id="updateSub"></span>
+  </div>
+  <div class="update-days" id="updateDays"></div>
+  <div class="update-divider"></div>
+  <div class="faq-columns" id="faqColumns"></div>
+</div>
+
+<!-- MONTHLY CALENDAR (now also carries unit info via hover) -->
+<div class="card">
+  <div class="section-title">Semester at a Glance</div>
+  <p style="font-size:0.83em;color:#666;margin-bottom:12px;text-align:center;">Shaded = class day. Faded = that unit's week but no class that day. Gold outline = exam. Hover any colored day to see what that unit covers.</p>
+  <div class="cal-grids" id="calGrids"></div>
+  <div class="unit-legend" style="margin-top:14px;justify-content:center;">
+    <div class="ul-item"><div class="ul-dot" style="background:var(--u1)"></div>Unit 1</div>
+    <div class="ul-item"><div class="ul-dot" style="background:var(--u2)"></div>Unit 2</div>
+    <div class="ul-item"><div class="ul-dot" style="background:var(--u3)"></div>Unit 3</div>
+    <div class="ul-item"><div class="ul-dot" style="background:var(--u4)"></div>Unit 4</div>
+    <div class="ul-item"><div class="ul-dot" style="background:#2c3e6e"></div>Finals Week</div>
+    <div class="ul-item"><div class="ul-dot" style="outline:2px solid #e2b900;outline-offset:-2px;background:var(--u2)"></div>Exam</div>
+  </div>
+</div>
+<div class="cal-tooltip" id="calTooltip"></div>
+
+<!-- DAY PLANNER -->
+<div class="card">
+  <div class="section-title">Plans and Due Dates</div>
+  <p style="font-size:0.83em;color:#666;margin-bottom:12px;">Filter by type or pick a date range to see exactly what's due, when. Click any day to see the details.</p>
+  <div class="pf-row">
+    <span class="pf-label">Show:</span>
+    <div class="pf-chip active" data-f="all" onclick="pfToggle(this)">All</div>
+    <div class="pf-chip" data-f="exam" onclick="pfToggle(this)">Exams</div>
+    <div class="pf-chip" data-f="quiz" onclick="pfToggle(this)">Quizzes</div>
+    <div class="pf-chip" data-f="homework" onclick="pfToggle(this)">Homework</div>
+    <div class="pf-chip" data-f="project" onclick="pfToggle(this)">Projects</div>
+  </div>
+  <div class="date-range">
+    <label>From:</label><input type="date" id="dfrom" value="2027-01-12">
+    <label>To:</label><input type="date" id="dto" value="2027-05-07">
+    <button onclick="applyDR()">Filter</button>
+    <button class="reset-btn" onclick="resetDR()">Reset</button>
+  </div>
+  <div id="plannerRows"></div>
+</div>
+
+<!-- FULL SCHEDULE -->
+<div class="card">
+  <div class="section-title">Full Schedule</div>
+  <div class="sched-tabs">
+    <button class="sched-tab active" onclick="showST('lecture',this)">📖 Lecture</button>
+    <button class="sched-tab" onclick="showST('exams',this)">🧪 Exams</button>
+    <button class="sched-tab" onclick="showST('quizzes',this)">📝 Quizzes</button>
+  </div>
+  <div id="sched-lecture" class="sched-panel active"><div class="sched-rows" id="rows-lecture"></div></div>
+  <div id="sched-exams"   class="sched-panel"><div class="sched-rows" id="rows-exams"></div></div>
+  <div id="sched-quizzes" class="sched-panel"><div class="sched-rows" id="rows-quizzes"></div></div>
+</div>
+
+</div>
+<script>
+// ─── DATA ───────────────────────────────────────────────
+const U = {
+ "u1": {
+  "name": "Unit 1: Foundations",
+  "color": "#00B4B4",
+  "weeks": "Midterm 1: Ch 1, 2, 4, 5, 6",
+  "desc": "History, chemistry, cell structure, metabolism, and growth. This is the base for everything else, so get comfortable with it early."
+ },
+ "u2": {
+  "name": "Unit 2: Control, Drugs, and Bacteria",
+  "color": "#9B59B6",
+  "weeks": "Midterm 2: Ch 7, 20, 10, 11",
+  "desc": "How we kill microbes, how antibiotics work, how we classify microbes, and the major groups of bacteria. Chapter 11 is a big one, so start flashcards early."
+ },
+ "u3": {
+  "name": "Unit 3: Eukaryotes, Viruses, and Disease",
+  "color": "#E67E22",
+  "weeks": "Midterm 3: Ch 12, 13, 14, 15",
+  "desc": "Fungi, parasites, viruses, how disease spreads, and how microbes make us sick."
+ },
+ "u4": {
+  "name": "Unit 4: Immunity and Presentations",
+  "color": "#E74C3C",
+  "weeks": "Quiz 7 and the final: Ch 16, 17, 18",
+  "desc": "How your body fights back, how vaccines work, and your disease presentations."
+ },
+ "u5": {
+  "name": "Final Exam",
+  "color": "#2874A6",
+  "weeks": "Tuesday, May 4",
+  "desc": "The final exam IS cumulative. It covers the whole semester."
+ }
+};
+
+const SCH = [
+  {"wk": 1, "date": "2027-01-12", "unit": "u1", "lec": "Introduction, The Microbial World and You", "ch": "Chapter 1", "lab": "", "labDesc": "", "due": [], "types": []},
+  {"wk": 1, "date": "2027-01-14", "unit": "u1", "lec": "The Microbial World and You, Chemical Principles", "ch": "Chapters 1 and 2", "lab": "", "labDesc": "", "due": ["Syllabus Quiz (online, due Fri 1/15 at 11:59 PM)"], "types": ["homework"]},
+  {"wk": 2, "date": "2027-01-19", "unit": "u1", "lec": "Chemical Principles", "ch": "Chapter 2", "lab": "", "labDesc": "", "due": ["Ch 1 Homework"], "types": ["homework"]},
+  {"wk": 2, "date": "2027-01-21", "unit": "u1", "lec": "Prokaryotic and Eukaryotic Cells", "ch": "Chapter 4", "lab": "", "labDesc": "", "due": ["Quiz 1 (Ch 1 and 2)", "Ch 2 Homework"], "types": ["quiz", "homework"]},
+  {"wk": 3, "date": "2027-01-26", "unit": "u1", "lec": "Prokaryotic and Eukaryotic Cells", "ch": "Chapter 4", "lab": "", "labDesc": "", "due": [], "types": []},
+  {"wk": 3, "date": "2027-01-28", "unit": "u1", "lec": "Microbial Metabolism", "ch": "Chapter 5", "lab": "", "labDesc": "", "due": ["Ch 4 Homework"], "types": ["homework"]},
+  {"wk": 4, "date": "2027-02-02", "unit": "u1", "lec": "Microbial Metabolism", "ch": "Chapter 5", "lab": "", "labDesc": "", "due": [], "types": []},
+  {"wk": 4, "date": "2027-02-04", "unit": "u1", "lec": "Microbial Growth", "ch": "Chapter 6", "lab": "", "labDesc": "", "due": ["Quiz 2 (Ch 4 and 5)", "Ch 5 Homework"], "types": ["quiz", "homework"]},
+  {"wk": 5, "date": "2027-02-09", "unit": "u1", "lec": "MIDTERM 1", "ch": "Chapters 1, 2, 4, 5, 6", "lab": "", "labDesc": "", "due": ["MIDTERM 1", "Ch 6 Homework"], "types": ["exam", "homework"]},
+  {"wk": 5, "date": "2027-02-11", "unit": "u2", "lec": "The Control of Microbial Growth", "ch": "Chapter 7", "lab": "", "labDesc": "", "due": [], "types": []},
+  {"wk": 6, "date": "2027-02-16", "unit": "u2", "lec": "Antimicrobial Drugs", "ch": "Chapter 20", "lab": "", "labDesc": "", "due": ["Ch 7 Homework"], "types": ["homework"]},
+  {"wk": 6, "date": "2027-02-18", "unit": "u2", "lec": "Classification of Microorganisms", "ch": "Chapter 10 (pg 269-277)", "lab": "", "labDesc": "", "due": ["Quiz 3 (Ch 7 and 20)", "Ch 20 Homework"], "types": ["quiz", "homework"]},
+  {"wk": 7, "date": "2027-02-23", "unit": "u2", "lec": "The Prokaryotes, Part 1", "ch": "Chapter 11", "lab": "", "labDesc": "", "due": ["Ch 10 Homework"], "types": ["homework"]},
+  {"wk": 7, "date": "2027-02-25", "unit": "u2", "lec": "The Prokaryotes, Part 2", "ch": "Chapter 11", "lab": "", "labDesc": "", "due": [], "types": []},
+  {"wk": 8, "date": "2027-03-02", "unit": "u3", "lec": "The Eukaryotes", "ch": "Chapter 12", "lab": "", "labDesc": "", "due": ["Quiz 4 (Ch 10 and 11)", "Ch 11 Homework"], "types": ["quiz", "homework"]},
+  {"wk": 8, "date": "2027-03-04", "unit": "u2", "lec": "MIDTERM 2", "ch": "Chapters 7, 20, 10, 11", "lab": "", "labDesc": "", "due": ["MIDTERM 2"], "types": ["exam"]},
+  {"wk": "B", "date": "2027-03-09", "unit": "closed", "lec": "SPRING BREAK", "ch": "", "lab": "", "labDesc": "", "due": ["No class"], "types": ["closed"]},
+  {"wk": "B", "date": "2027-03-11", "unit": "closed", "lec": "SPRING BREAK", "ch": "", "lab": "", "labDesc": "", "due": ["No class"], "types": ["closed"]},
+  {"wk": 9, "date": "2027-03-16", "unit": "u3", "lec": "Viruses, Viroids, and Prions", "ch": "Chapter 13", "lab": "", "labDesc": "", "due": ["Ch 12 Homework"], "types": ["homework"]},
+  {"wk": 9, "date": "2027-03-18", "unit": "u3", "lec": "Viruses, Viroids, and Prions", "ch": "Chapter 13", "lab": "", "labDesc": "", "due": [], "types": []},
+  {"wk": 10, "date": "2027-03-23", "unit": "u3", "lec": "Principles of Disease and Epidemiology", "ch": "Chapter 14", "lab": "", "labDesc": "", "due": ["Quiz 5 (Ch 12 and 13)", "Ch 13 Homework"], "types": ["quiz", "homework"]},
+  {"wk": 10, "date": "2027-03-25", "unit": "u3", "lec": "Principles of Disease and Epidemiology", "ch": "Chapter 14", "lab": "", "labDesc": "", "due": [], "types": []},
+  {"wk": 11, "date": "2027-03-30", "unit": "u3", "lec": "Microbial Mechanisms of Pathogenicity", "ch": "Chapter 15", "lab": "", "labDesc": "", "due": ["Ch 14 Homework"], "types": ["homework"]},
+  {"wk": 11, "date": "2027-04-01", "unit": "u4", "lec": "Innate Immunity", "ch": "Chapter 16", "lab": "", "labDesc": "", "due": ["Quiz 6 (Ch 14 and 15)", "Ch 15 Homework", "Case Study assigned"], "types": ["quiz", "homework", "project"]},
+  {"wk": 12, "date": "2027-04-06", "unit": "u3", "lec": "MIDTERM 3", "ch": "Chapters 12, 13, 14, 15", "lab": "", "labDesc": "", "due": ["MIDTERM 3"], "types": ["exam"]},
+  {"wk": 12, "date": "2027-04-08", "unit": "u4", "lec": "Adaptive Immunity", "ch": "Chapter 17", "lab": "", "labDesc": "", "due": ["Ch 16 Homework"], "types": ["homework"]},
+  {"wk": 13, "date": "2027-04-13", "unit": "u4", "lec": "Adaptive Immunity", "ch": "Chapter 17", "lab": "", "labDesc": "", "due": [], "types": []},
+  {"wk": 13, "date": "2027-04-15", "unit": "u4", "lec": "Vaccines", "ch": "Chapter 18 (pg 499-504)", "lab": "", "labDesc": "", "due": ["Ch 17 Homework", "CASE STUDY DUE"], "types": ["homework", "project"]},
+  {"wk": 14, "date": "2027-04-20", "unit": "u4", "lec": "Disease Presentations", "ch": "", "lab": "", "labDesc": "", "due": ["Quiz 7 (Ch 16, 17, 18)", "Ch 18 Homework", "Disease Presentations, Day 1"], "types": ["quiz", "homework", "project"]},
+  {"wk": 14, "date": "2027-04-22", "unit": "u4", "lec": "Disease Presentations", "ch": "", "lab": "", "labDesc": "", "due": ["Disease Presentations, Day 2"], "types": ["project"]},
+  {"wk": 15, "date": "2027-04-27", "unit": "u4", "lec": "Disease Presentations", "ch": "", "lab": "", "labDesc": "", "due": ["Disease Presentations, Day 3"], "types": ["project"]},
+  {"wk": 15, "date": "2027-04-29", "unit": "closed", "lec": "STUDY DAY, NO CLASS", "ch": "", "lab": "", "labDesc": "", "due": ["No class"], "types": ["closed"]},
+  {"wk": "F", "date": "2027-05-04", "unit": "u5", "lec": "FINAL EXAM (Cumulative), 10:30 AM to 12:30 PM", "ch": "All chapters", "lab": "", "labDesc": "", "due": ["FINAL EXAM"], "types": ["exam"]}
+];
+
+// date -> schedule entry
+const dateMap = {};
+SCH.forEach(d=>{ dateMap[d.date]=d; });
+
+// ─── WEEKLY UPDATE ────────────────────────────────────
+function renderUpdate(){
+  const today=new Date(); today.setHours(0,0,0,0);
+  const next=SCH.filter(d=>{const dt=new Date(d.date+'T00:00:00');return dt>=today&&!d.types.includes('closed');}).slice(0,2);
+  document.getElementById('updateSub').textContent='Live as of '+today.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const con=document.getElementById('updateDays');
+  if(!next.length){con.innerHTML='<div style="color:#aaa;font-size:0.9em;text-align:center;">The semester has ended. Great work!</div>';return;}
+  con.innerHTML=next.map(d=>{
+    const dt=new Date(d.date+'T00:00:00');
+    const ds=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    const uColor=U[d.unit]?.color||'#ccc';
+    const chips=d.due.length?d.due.map((item,i)=>{
+      const t=d.types[i]||'';
+      const cls=t==='exam'?'chip-exam':t==='quiz'?'chip-quiz':t==='unknown'?'chip-unknown':'chip-due';
+      return `<span class="ud-chip ${cls}">${item}</span>`;
+    }).join(''):`<span class="ud-chip chip-none">Class as usual, nothing due</span>`;
+    return `<div class="update-day" style="border-top:3px solid ${uColor}">
+      <div class="ud-date">${ds}</div>
+      <div class="ud-wk">Week ${d.wk}</div>
+      <div class="ud-row"><span class="ud-icon">📖</span><span>${d.lec}${d.ch?', '+d.ch:''}</span></div>
+      ${d.lab?`<div class="ud-row"><span class="ud-icon">🔬</span><span>${d.lab}</span></div>`:''}
+      <div class="ud-chips">${chips}</div>
+    </div>`;
+  }).join('');
+}
+
+// ─── MONTHLY CALENDAR GRIDS ───────────────────────────
+function renderCalGrids(){
+  // Determine which unit each calendar week belongs to by looking at class days in that week
+  // Build a week->unit map based on the schedule
+  const wkUnit={};
+  SCH.forEach(d=>{
+    if(d.unit!=='closed'&&d.wk!=='F'){
+      if(!wkUnit[d.wk]) wkUnit[d.wk]=d.unit;
+    }
+  });
+
+  // Build date->info map for all class days
+  const classInfo={};
+  SCH.forEach(d=>{
+    classInfo[d.date]={unit:d.unit,isExam:d.types.includes('exam')};
+  });
+
+  const months=[{y:2027,m:0,name:'January'},{y:2027,m:1,name:'February'},{y:2027,m:2,name:'March'},{y:2027,m:3,name:'April'},{y:2027,m:4,name:'May'}];
+
+  // For "faded" days: determine the active unit for any given date
+  // based on what the nearest class day unit is
+  function getUnitForDate(dt){
+    const d=new Date(dt); d.setHours(0,0,0,0);
+    // find closest class day on or before
+    let best=null;
+    SCH.forEach(s=>{
+      const sd=new Date(s.date+'T00:00:00');
+      if(sd<=d && s.unit!=='closed' && s.wk!=='F'){
+        if(!best||sd>new Date(best.date+'T00:00:00')) best=s;
+      }
+    });
+    // also check if there's a class day after that's closer
+    let bestAfter=null;
+    SCH.forEach(s=>{
+      const sd=new Date(s.date+'T00:00:00');
+      if(sd>d && s.unit!=='closed' && s.wk!=='F'){
+        if(!bestAfter||sd<new Date(bestAfter.date+'T00:00:00')) bestAfter=s;
+      }
+    });
+    return best?best.unit:(bestAfter?bestAfter.unit:null);
+  }
+
+  const semStart=new Date(2027,0,12);
+  const semEnd=new Date(2027,4,7);
+
+  document.getElementById('calGrids').innerHTML=months.map(mo=>{
+    const first=new Date(mo.y,mo.m,1);
+    const last=new Date(mo.y,mo.m+1,0);
+    const startDow=first.getDay();
+    const heads=['Su','Mo','Tu','We','Th','Fr','Sa'].map(h=>`<div class="day-head">${h}</div>`).join('');
+    let cells='';
+    for(let i=0;i<startDow;i++) cells+=`<div class="day-cell empty"></div>`;
+    for(let d=1;d<=last.getDate();d++){
+      const dt=new Date(mo.y,mo.m,d);
+      const ds=`${mo.y}-${String(mo.m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const info=classInfo[ds];
+      let cls='day-cell';
+      let extra='';
+      let unitKey=null;
+      if(dt<semStart){cls+=' pre-sem';}
+      else if(dt>=new Date(2027,4,4)&&dt<=new Date(2027,4,7)){cls+=' finals-day';}
+      else if(dt>semEnd){cls+=' blank-after';}
+      else if(ds>='2027-03-08'&&ds<='2027-03-12'||ds==='2027-04-29'){cls+=' closed-day';}
+      else if(info){
+        cls+=info.unit==='closed'?' closed-day':' '+info.unit;
+        unitKey=info.unit==='closed'?null:info.unit;
+        if(info.isExam) extra=' exam-ring';
+      } else {
+        // faded: determine unit (bounded to within the semester)
+        const u=getUnitForDate(dt);
+        if(u&&u!=='closed'){ cls+=' '+u+'f'; unitKey=u; }
+        else cls+=' pre-sem';
+      }
+      const hoverAttrs=unitKey?` class="${cls}${extra} hoverable" onmouseenter="showCalTooltip(event,'${unitKey}')" onmousemove="positionTooltip(event)" onmouseleave="hideCalTooltip()"`:` class="${cls}${extra}"`;
+      cells+=`<div${hoverAttrs}>${d}</div>`;
+    }
+    return `<div class="month-grid"><div class="month-header">${mo.name}</div><div class="month-days">${heads}${cells}</div></div>`;
+  }).join('');
+}
+
+function showCalTooltip(e,unitKey){
+  const u=U[unitKey];
+  if(!u) return;
+  const tip=document.getElementById('calTooltip');
+  tip.innerHTML=`<strong>${u.name}</strong><span class="ct-weeks">${u.weeks}</span>${u.desc}`;
+  tip.style.display='block';
+  positionTooltip(e);
+}
+
+function positionTooltip(e){
+  const tip=document.getElementById('calTooltip');
+  let x=e.clientX+16, y=e.clientY+16;
+  const maxW=window.innerWidth||1000;
+  if(x+260>maxW) x=e.clientX-276;
+  tip.style.left=x+'px';
+  tip.style.top=y+'px';
+}
+
+function hideCalTooltip(){
+  document.getElementById('calTooltip').style.display='none';
+}
+
+// ─── DAY PLANNER ──────────────────────────────────────
+let activeFilters=new Set(['all']);
+
+function pfToggle(el){
+  const f=el.getAttribute('data-f');
+  if(f==='all'){
+    activeFilters=new Set(['all']);
+    document.querySelectorAll('.pf-chip').forEach(c=>c.classList.remove('active'));
+    el.classList.add('active');
+  } else {
+    activeFilters.delete('all');
+    document.querySelector('.pf-chip[data-f="all"]').classList.remove('active');
+    if(el.classList.contains('active')){
+      el.classList.remove('active');
+      activeFilters.delete(f);
+      if(activeFilters.size===0){
+        activeFilters.add('all');
+        document.querySelector('.pf-chip[data-f="all"]').classList.add('active');
+      }
+    } else {
+      el.classList.add('active');
+      activeFilters.add(f);
+    }
+  }
+  applyPlannerViz();
+}
+
+function applyPlannerViz(){
+  const from=document.getElementById('dfrom').value;
+  const to=document.getElementById('dto').value;
+  document.querySelectorAll('.week-planner-row').forEach(row=>{
+    let anyVis=false;
+    row.querySelectorAll('.day-card').forEach(card=>{
+      const date=card.dataset.date;
+      const types=(card.dataset.types||'').split(',').filter(Boolean);
+      const inRange=(!from||date>=from)&&(!to||date<=to);
+      const matchFilter=activeFilters.has('all')||types.some(t=>activeFilters.has(t));
+      if(inRange&&matchFilter){card.classList.remove('d-hidden');anyVis=true;}
+      else card.classList.add('d-hidden');
+    });
+    row.style.display=anyVis?'':'none';
+  });
+}
+
+function applyDR(){applyPlannerViz();}
+function resetDR(){
+  document.getElementById('dfrom').value='2027-01-12';
+  document.getElementById('dto').value='2027-05-07';
+  activeFilters=new Set(['all']);
+  document.querySelectorAll('.pf-chip').forEach(c=>c.classList.remove('active'));
+  document.querySelector('.pf-chip[data-f="all"]').classList.add('active');
+  applyPlannerViz();
+}
+
+function toggleExpand(date){
+  const el=document.getElementById('exp-'+date);
+  if(el) el.classList.toggle('open');
+  setTimeout(sendHeight,100);
+}
+
+function badgeClass(t){
+  if(t==='exam') return 'b-exam';
+  if(t==='quiz') return 'b-quiz';
+  if(t==='unknown') return 'b-unknown';
+  return 'b-due';
+}
+
+function renderPlanner(){
+  const weeks=[...new Set(SCH.map(d=>d.wk))];
+  let html='';
+  weeks.forEach(w=>{
+    const wDays=SCH.filter(d=>d.wk===w);
+    const u=wDays.find(d=>d.unit&&d.unit!=='closed');
+    const uColor=u?U[u.unit]?.color||'#999':'#999';
+    const wkLabel=(w==='F')?'Final':(w==='B')?'Break':'Week';
+    const isSingle=wDays.length<2;
+    html+=`<div class="week-planner-row" data-week="${w}">
+      <div class="wk-num" style="background:${uColor}">${wkLabel}<span class="wk-big">${w==='F'||w==='B'?'':w}</span></div>
+      <div class="week-days-wrap${isSingle?' single':''}">
+        ${wDays.slice(0,2).map((d,i)=>(i===1?'<div class="day-divider"></div>':'')+renderDayCard(d)).join('')}
+      </div>
+    </div>`;
+  });
+  document.getElementById('plannerRows').innerHTML=html;
+}
+
+function renderDayCard(d){
+  const dt=new Date(d.date+'T00:00:00');
+  const ds=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  const typeStr=d.types.join(',');
+  const uColor=U[d.unit]?.color||'#ccc';
+  if(d.types.includes('closed')){
+    return `<div class="day-card closed-card" data-date="${d.date}" data-types="closed">
+      <div class="dc-date" style="color:#aaa;">${ds}</div>
+      <div class="dc-topic" style="color:#bbb;">${d.lec}</div>
+    </div>`;
+  }
+  const chips=d.due.length?d.due.map((item,i)=>{
+    const cls=badgeClass(d.types[i]||'');
+    return `<span class="badge ${cls}">${item}</span>`;
+  }).join(''):`<span class="badge b-none">Class as usual, nothing due</span>`;
+
+  return `<div class="day-card" data-date="${d.date}" data-types="${typeStr}" style="border-left-color:${uColor}" onclick="toggleExpand('${d.date}')">
+    <div class="dc-date">${ds}</div>
+    ${d.ch?`<div class="dc-ch">${d.ch}</div>`:''}
+    <div class="dc-topic">${d.lec}</div>
+    <div class="dc-chips">${chips}</div>
+    <div class="dc-expand" id="exp-${d.date}">
+      ${d.due.length?`<div class="exp-row"><span class="exp-icon">📬</span><span><strong>Due:</strong> ${d.due.join(', ')}</span></div>`:''}
+    </div>
+  </div>`;
+}
+
+// ─── FULL SCHEDULE TABS ───────────────────────────────
+function showST(name,btn){
+  document.querySelectorAll('.sched-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sched-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sched-'+name).classList.add('active');
+  btn.classList.add('active');
+  setTimeout(sendHeight,100);
+}
+
+// ─── WEEK GROUPING HELPERS ─────────────────────────────
+function weekLabel(wk){ return wk==='F' ? 'Finals Week' : wk==='B' ? 'Spring Break' : 'Week '+wk; }
+
+function weekDateRange(days){
+  const d1=new Date(days[0].date+'T00:00:00');
+  const d2=new Date(days[days.length-1].date+'T00:00:00');
+  const f=d1.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const l=d2.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  return f===l ? f : f+' to '+l;
+}
+
+function groupByWeek(arr){
+  const map=new Map();
+  arr.forEach(d=>{
+    if(!map.has(d.wk)) map.set(d.wk,[]);
+    map.get(d.wk).push(d);
+  });
+  return [...map.entries()];
+}
+
+function dividerHTML(wk,days){
+  const u=days.find(d=>d.unit&&d.unit!=='closed');
+  const color=u?(U[u.unit]?.color||'#999'):'#999';
+  return `<div class="week-divider" style="border-left-color:${color}"><span class="wd-week">${weekLabel(wk)}</span><span class="wd-dates">${weekDateRange(days)}</span></div>`;
+}
+
+function dateBlock(dt){
+  const dayName=dt.toLocaleDateString('en-US',{weekday:'short'});
+  const dateNum=dt.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  return `<div class="sr-date"><span class="sr-day">${dayName}</span><span class="sr-datenum">${dateNum}</span></div>`;
+}
+
+function tint(hex,alpha){
+  const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function renderLecture(){
+  const groups=groupByWeek(SCH);
+  let html='';
+  groups.forEach(([wk,days])=>{
+    html+=dividerHTML(wk,days);
+    days.forEach(d=>{
+      const dt=new Date(d.date+'T00:00:00');
+      if(d.types.includes('closed')){
+        html+=`<div class="sched-row lec-row closed-srow">${dateBlock(dt)}<div class="sr-topic">${d.lec}</div><div></div></div>`;
+        return;
+      }
+      const uColor=U[d.unit]?.color||'#ccc';
+      const badges=d.due.map((item,i)=>{
+        const cls=badgeClass(d.types[i]||'');
+        return `<span class="badge ${cls}">${item}</span>`;
+      }).join('');
+      html+=`<div class="sched-row lec-row" style="border-left-color:${uColor};background:${tint(uColor,0.06)}">
+        ${dateBlock(dt)}
+        <div><div class="sr-topic"><strong>${d.lec}</strong></div><div class="sr-ch">${d.ch}</div></div>
+        <div class="sr-badges">${badges}</div>
+      </div>`;
+    });
+  });
+  document.getElementById('rows-lecture').innerHTML=html;
+}
+
+// ─── QUICK ANSWERS / FAQ ────────────────────────────────
+function renderFAQ(){
+  const today=new Date(); today.setHours(0,0,0,0);
+
+  function findNext(test){
+    for(const d of SCH){
+      const dt=new Date(d.date+'T00:00:00');
+      if(dt<today) continue;
+      for(let i=0;i<d.due.length;i++){
+        if(test(d.due[i],d.types[i])) return {date:d.date,item:d.due[i]};
+      }
+    }
+    return null;
+  }
+
+  function fmt(found){
+    if(!found) return `<div class="faq-a faq-none">None remaining</div>`;
+    const dt=new Date(found.date+'T00:00:00');
+    const ds=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    return `<div class="faq-a">${found.item}</div><div class="faq-date">${ds}</div>`;
+  }
+
+  const next=t0=>fmt(findNext((i,t)=>t===t0));
+  const cols=[
+    {title:'📝 Quizzes and Exams',color:'#9B59B6',items:[{q:'Next quiz',ans:next('quiz')},{q:'Next exam',ans:next('exam')}]},
+    {title:'💻 Homework',color:'#00B4B4',items:[{q:'Next due',ans:next('homework')}]},
+    {title:'🎤 Projects',color:'#E67E22',items:[{q:'Coming up',ans:next('project')}]},
+  ];
+
+  document.getElementById('faqColumns').innerHTML=cols.map(c=>`
+    <div class="faq-col" style="border-top-color:${c.color}">
+      <div class="faq-col-title">${c.title}</div>
+      ${c.items.map(it=>`<div class="faq-item"><div class="faq-q">${it.q}</div>${it.ans}</div>`).join('')}
+    </div>
+  `).join('');
+}
+
+function renderExams(){
+  let examCount=0;
+  document.getElementById('rows-exams').innerHTML=SCH.filter(d=>d.types.includes('exam')).map(d=>{
+    const dt=new Date(d.date+'T00:00:00');
+    const ds=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    const color=U[d.unit]?.color||'#888';
+    const label=d.lec, subline=ds+' &bull; '+d.ch;
+    examCount++;
+    const badgeText=(d.wk==='F')?'F':'E'+examCount;
+    return `<div class="sched-row eq-row" style="border-left-color:${color};background:${tint(color,0.08)}">
+      <div class="eq-badge" style="background:${color}">${badgeText}</div>
+      <div>
+        <div style="font-family:Nunito,sans-serif;font-weight:800;color:${color};font-size:0.95em;">${label}</div>
+        <div class="sr-ch" style="margin-top:3px;">${subline}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderQuizzes(){
+  document.getElementById('rows-quizzes').innerHTML=SCH.filter(d=>d.types.includes('quiz')).map(d=>{
+    const dt=new Date(d.date+'T00:00:00');
+    const ds=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    const quizItems=d.due.filter((_,i)=>d.types[i]==='quiz');
+    return `<div class="sched-row eq-row" style="border-left-color:#e2b900;background:#fefaed">
+      <div style="font-size:1.3em;padding-right:4px;">📝</div>
+      <div>
+        ${quizItems.map(q=>`<div style="font-weight:700;font-size:0.9em;margin-bottom:2px;">${q}</div>`).join('')}
+        <div class="sr-ch" style="margin-top:3px;">${ds}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─── INIT ─────────────────────────────────────────────
+renderUpdate();
+renderFAQ();
+renderCalGrids();
+renderPlanner();
+renderLecture();
+renderExams();
+renderQuizzes();
+
+// Default the planner's "from" date to today so old items don't show by default
+(function(){
+  const n0=new Date(), todayISO=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0')+'-'+String(n0.getDate()).padStart(2,'0');
+  const dfromEl=document.getElementById('dfrom');
+  if(dfromEl && todayISO > dfromEl.value){
+    dfromEl.value=todayISO;
+    applyPlannerViz();
+  }
+})();
+
+function sendHeight(){
+  var h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);
+  window.parent.postMessage({iframeHeight:h},'*');
+}
+window.addEventListener('load',sendHeight);
+window.addEventListener('resize',sendHeight);
+[400,900,1800].forEach(t=>setTimeout(sendHeight,t));
+</script>
+<!-- module-nav -->
+<nav class="modnav" id="modnav" aria-label="Module pages">
+  <div class="modnav-card">
+    <div class="modnav-top"><span class="modnav-label">Getting Started module</span><span class="modnav-count">Page 3 of 5</span></div>
+    <div class="modnav-bar"><span style="width:60%"></span></div>
+    <div class="modnav-pages"><a href="page1-meet-dr-h.html"><span class="n">1</span>Meet Dr. H</a><a href="page2-syllabus.html"><span class="n">2</span>Syllabus</a><a href="page3-calendar.html" class="here" aria-current="page"><span class="n">3</span>Calendar</a><a href="page4-how-to-succeed.html"><span class="n">4</span>How to Succeed</a><a href="page5-syllabus-quiz.html"><span class="n">5</span>Syllabus Quiz</a></div>
+    <div class="modnav-btns"><a class="modnav-btn prev" href="page2-syllabus.html"><small>← Back</small>Syllabus</a><a class="modnav-btn next" href="page4-how-to-succeed.html"><small>Next page →</small>How to Succeed</a></div>
+  </div>
+</nav>
+<!-- /module-nav -->
+</body>
+</html>

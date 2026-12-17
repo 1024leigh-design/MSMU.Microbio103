@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syllabus | BIO 3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap');
+  :root { --teal: #00B4B4; --coral: #FF6B6B; --yellow: #FFD93D; --purple: #9B59B6; --dark: #1a1a2e; --light-bg: #f0fafa; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito Sans', sans-serif; background: var(--light-bg); color: var(--dark); min-height: 100vh; }
+
+  .hero { background: linear-gradient(135deg, #FF6B6B 0%, #ee5a24 50%, #FF9F43 100%); padding: 40px 20px 60px; text-align: center; }
+  .gcc-badge { display: inline-block; background: rgba(255,255,255,0.2); color: white; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.8em; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 20px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.3); }
+  .hero h1 { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 2.6em; color: white; margin-bottom: 8px; }
+  .hero .subtitle { color: rgba(255,255,255,0.9); font-size: 1em; font-weight: 600; }
+
+  .content { max-width: 860px; margin: -30px auto 40px; padding: 0 20px; position: relative; z-index: 2; }
+
+  /* No food banner */
+  .no-food-banner { background: #c0392b; color: white; border-radius: 14px; padding: 14px 22px; margin-bottom: 22px; display: flex; align-items: center; gap: 14px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1em; box-shadow: 0 4px 16px rgba(192,57,43,0.3); }
+  .no-food-banner span { font-size: 1.6em; flex-shrink: 0; }
+
+  /* Stats row */
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .stat-box { background: white; border-radius: 16px; padding: 18px 12px; text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .stat-box .icon { font-size: 1.8em; margin-bottom: 6px; }
+  .stat-box .num { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.1em; color: var(--coral); line-height: 1.2; margin-bottom: 4px; }
+  .stat-box .label { font-size: 0.72em; color: #666; font-weight: 600; line-height: 1.4; }
+
+  /* Tabs */
+  .tab-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 0; }
+  .tab-btn { padding: 10px 14px; border: none; border-radius: 12px 12px 0 0; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.8em; cursor: pointer; background: #e8e8e8; color: #666; transition: all 0.2s; }
+  .tab-btn.active { background: white; color: var(--coral); }
+  .tab-panel { display: none; background: white; border-radius: 0 16px 16px 16px; padding: 24px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); margin-bottom: 22px; }
+  .tab-panel.active { display: block; }
+
+  /* Tables */
+  .grade-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .grade-table th { background: var(--coral); color: white; padding: 10px 14px; text-align: left; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85em; }
+  .grade-table th:first-child { border-radius: 10px 0 0 0; }
+  .grade-table th:last-child { border-radius: 0 10px 0 0; }
+  .grade-table td { padding: 10px 14px; font-size: 0.85em; border-bottom: 1px solid #f0f0f0; }
+  .grade-table tr:nth-child(even) td { background: #fafafa; }
+  .grade-table tr:last-child td { border-bottom: none; }
+  .grade-table .total-row td { font-family: 'Nunito', sans-serif; font-weight: 800; background: #fff8f8; color: var(--coral); border-top: 2px solid var(--coral); }
+  .grade-table .link-row td { cursor: pointer; }
+  .grade-table .link-row:hover td { background: #f5eeff; }
+
+  .grade-scale { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .grade-pill { border-radius: 20px; padding: 8px 16px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85em; text-align: center; }
+
+  /* Policy lists */
+  .policy-list { list-style: none; }
+  .policy-list li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 0.88em; line-height: 1.5; }
+  .policy-list li:last-child { border-bottom: none; }
+  .policy-list .pill-icon { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1em; }
+
+  .warn-box { background: #fff3cd; border-left: 4px solid var(--yellow); border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 14px 0; font-size: 0.88em; line-height: 1.5; }
+  .red-box { background: #fff0f0; border-left: 4px solid var(--coral); border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 14px 0; font-size: 0.88em; line-height: 1.5; }
+  .teal-box { background: #e8fafa; border-left: 4px solid var(--teal); border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 14px 0; font-size: 0.88em; line-height: 1.5; }
+  .green-box { background: #d4edda; border-left: 4px solid #27AE60; border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 14px 0; font-size: 0.88em; line-height: 1.5; }
+
+  .materials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .material-item { display: flex; gap: 10px; align-items: flex-start; background: #f8f8f8; border-radius: 10px; padding: 12px; font-size: 0.85em; }
+  .material-item .mi { font-size: 1.3em; flex-shrink: 0; }
+
+  /* CLOs */
+  .clo-list { list-style: none; }
+  .clo-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 0.86em; line-height: 1.5; }
+  .clo-item:last-child { border-bottom: none; }
+  .clo-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--purple); color: white; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.8em; display: flex; align-items: center; justify-content: center; }
+
+  .quiz-timing { background: linear-gradient(135deg, #f5eeff, #ede4ff); border-radius: 14px; padding: 18px 20px; margin: 16px 0; }
+  .quiz-timing h4 { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95em; color: var(--purple); margin-bottom: 6px; }
+  .quiz-timing p { font-size: 0.86em; line-height: 1.5; color: #444; }
+
+  /* Lab info box */
+  .lab-info { background: #f0fafa; border-radius: 12px; padding: 16px 18px; margin: 12px 0; border: 1px solid #b2e8e8; font-size: 0.86em; line-height: 1.6; }
+  .lab-info h4 { font-family: 'Nunito', sans-serif; font-weight: 800; color: var(--teal); margin-bottom: 6px; }
+
+  .section-label { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.9em; color: var(--dark); margin: 18px 0 8px; }
+
+  a { color: var(--teal); font-weight: 600; }
+
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 2em; }
+    .materials-grid { grid-template-columns: 1fr; }
+    .tab-btn { font-size: 0.72em; padding: 8px 9px; }
+  }
+</style>
+<style id="modnav-css">
+  .modnav { max-width: 860px; margin: 10px auto 36px; padding: 0 16px; font-family: 'Nunito', 'Nunito Sans', sans-serif; clear: both; }
+  .modnav-card { background: white; border-radius: 18px; padding: 18px 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.10); }
+  .modnav-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .modnav-label { font-weight: 800; font-size: 0.8em; letter-spacing: 1.5px; text-transform: uppercase; color: #007a7a; }
+  .modnav-count { font-weight: 700; font-size: 0.85em; color: #777; }
+  .modnav-bar { height: 6px; border-radius: 3px; background: #e6f4f4; margin-bottom: 14px; overflow: hidden; }
+  .modnav-bar span { display: block; height: 100%; background: linear-gradient(to right, #00B4B4, #9B59B6); border-radius: 3px; }
+  .modnav-pages { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .modnav-pages a { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 20px; border: 2px solid #cfeeee; background: #f4fbfb; color: #1a1a2e; font-weight: 700; font-size: 0.8em; text-decoration: none; transition: transform .15s, border-color .15s; }
+  .modnav-pages a:hover { transform: translateY(-2px); border-color: #00B4B4; }
+  .modnav-pages a .n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #00B4B4; color: white; font-size: 0.78em; }
+  .modnav-pages a.here { background: linear-gradient(135deg, #00B4B4, #9B59B6); border-color: transparent; color: white; }
+  .modnav-pages a.here .n { background: white; color: #007a7a; }
+  .modnav-btns { display: flex; justify-content: space-between; gap: 12px; }
+  .modnav-btn { flex: 1; display: flex; flex-direction: column; padding: 12px 18px; border-radius: 14px; text-decoration: none; font-weight: 800; transition: transform .15s, box-shadow .15s; }
+  .modnav-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+  .modnav-btn small { font-weight: 700; font-size: 0.75em; opacity: .85; letter-spacing: 1px; text-transform: uppercase; }
+  .modnav-btn.prev { background: #f0fafa; color: #007a7a; border: 2px solid #cfeeee; text-align: left; }
+  .modnav-btn.next { background: linear-gradient(135deg, #00B4B4, #9B59B6); color: white; text-align: right; }
+  .modnav-btn.ghost { visibility: hidden; }
+  @media (max-width: 560px) { .modnav-btns { flex-direction: column-reverse; } .modnav-btn.ghost { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="gcc-badge">BIO 3 Microbiology &bull; Spring 2027</div>
+  <h1>Syllabus Highlights</h1>
+  <p class="subtitle">The stuff you actually need to know, from me, directly</p>
+</div>
+
+<div class="content">
+  <div class="stats-row">
+    <div class="stat-box"><div class="icon">📅</div><div class="num">Tue + Thu</div><div class="label">9:40 to 11:10 AM<br>Chalon Campus</div></div>
+    <div class="stat-box"><div class="icon">🕐</div><div class="num">Office Hours</div><div class="label">Coming soon<br>Or by appointment</div></div>
+    <div class="stat-box"><div class="icon">💬</div><div class="num">Pronto First</div><div class="label">Fastest way to reach me. Email takes 24 to 72 hours.</div></div>
+    <div class="stat-box"><div class="icon">🚨</div><div class="num">No Make-up Quizzes</div><div class="label">Your lowest quiz score is dropped.</div></div>
+  </div>
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('grading', this)">💯 Grading</button>
+    <button class="tab-btn" onclick="showTab('policies', this)">📋 Policies</button>
+    <button class="tab-btn" onclick="showTab('projects', this)">🎤 Projects</button>
+    <button class="tab-btn" onclick="showTab('clos', this)">🎯 Course Learning Objectives</button>
+    <button class="tab-btn" onclick="showTab('materials', this)">🎒 Materials</button>
+    <button class="tab-btn" onclick="showTab('contact', this)">💬 Contact</button>
+  </div>
+  <div id="tab-grading" class="tab-panel active">
+    <p style="font-size:0.88em; color:#555; line-height:1.6; margin-bottom:16px;">Exams are <strong>65% of your grade</strong> (3 midterms + the final), so take them seriously from the start. Quizzes are another 20% and they are the best practice for the exams.</p>
+    <table class="grade-table"><thead><tr><th>Component</th><th>% of Grade</th></tr></thead><tbody>
+      <tr><td>📖 Midterm Exams (3)</td><td>40%</td></tr><tr><td>🏁 Final Exam (cumulative)</td><td>25%</td></tr><tr><td>📝 Quizzes (7, lowest dropped)</td><td>20%</td></tr><tr><td>💻 Homework</td><td>5%</td></tr><tr><td>🕵️ Case Study</td><td>5%</td></tr><tr><td>🎤 Disease Presentation</td><td>5%</td></tr>
+      <tr class="total-row"><td>TOTAL</td><td>100%</td></tr></tbody></table>
+    <div class="grade-scale">
+      <div class="grade-pill" style="background:#d4edda; color:#155724;">A: 90 to 100% | A-: 89 to 89.9%</div>
+      <div class="grade-pill" style="background:#d1ecf1; color:#0c5460;">B+: 87 to 88.9% | B: 80 to 86.9% | B-: 79 to 79.9%</div>
+      <div class="grade-pill" style="background:#fff3cd; color:#856404;">C+: 77 to 78.9% | C: 70 to 76.9% | C-: 69 to 69.9%</div>
+      <div class="grade-pill" style="background:#f8d7da; color:#721c24;">D: 59 to 68.9%</div>
+      <div class="grade-pill" style="background:#e2e3e5; color:#383d41;">F: Below 59%</div>
+    </div>
+    <div class="red-box">You need a <strong>C or better</strong> to pass this class. Grades are not curved and not rounded.</div>
+    <div class="quiz-timing"><h4>About Quizzes</h4><p>Quizzes happen at the <strong>beginning of class</strong>. If you walk in late, you do not get extra time. No Scantron needed for quizzes.</p></div>
+    <p style="font-size:0.78em; color:#777; margin-top:12px; font-style:italic;">The full syllabus on Canvas is always the official source.</p>
+  </div>
+  <div id="tab-policies" class="tab-panel"><ul class="policy-list">
+    <li><div class="pill-icon" style="background:#fff0f0;">🚫</div><div><strong>No late work.</strong> Homework is due at 9:40 AM, before class starts. If you are struggling or feeling behind, please come talk to me before it becomes an emergency.</div></li>
+    <li><div class="pill-icon" style="background:#fffbe8;">📝</div><div><strong>Missed an exam?</strong> Email me within 24 hours with documentation. Make-ups are only for a documented illness, a death in the family, or an official University event.</div></li>
+    <li><div class="pill-icon" style="background:#e8fafa;">💻</div><div><strong>Devices are for learning.</strong> Laptops and tablets are fine in lecture. Any device out during a quiz or exam is an automatic zero.</div></li>
+    <li><div class="pill-icon" style="background:#f5eeff;">🤖</div><div><strong>No AI-written work.</strong> Using tools like ChatGPT to complete an assignment is a zero on that assignment. <strong>Warning:</strong> ChatGPT has already given my previous students false information, and it led to poor performance in class. A rough draft you wrote yourself is always better than a zero. Not sure if something is allowed? Ask me first.</div></li>
+    <li><div class="pill-icon" style="background:#fff0f0;">🎒</div><div><strong>Attendance matters.</strong> I take attendance and it is reported to the Registrar. Arriving late or leaving early without talking to me first counts as an absence.</div></li>
+    <li><div class="pill-icon" style="background:#e8fafa;">🎓</div><div><strong>Academic integrity.</strong> Cheating or plagiarism means a zero on the assignment and/or an F in the course.</div></li>
+    </ul>
+    <div class="teal-box">Need accommodations? Please reach out early. Contact MSMU Disability Services at <a href="mailto:disability@msmu.edu">disability@msmu.edu</a> or (310) 954-4142 at Chalon.</div>
+    <div class="warn-box"><strong>Last day to add or drop:</strong> Tuesday, January 19<br><strong>Last day to withdraw with a W:</strong> Friday, April 30</div>
+  </div>
+  <div id="tab-projects" class="tab-panel">
+    <div class="lab-info"><h4>🕵️ Case Study (5%)</h4><p>An individual, take-home assignment. You will watch an assigned case study video, then write up the patient, symptoms, diagnosis, transmission, virulence factors, treatment, and prevention. Cite your sources in APA format.</p><p style="margin-top:8px;"><strong>Assigned:</strong> Thursday, April 1<br><strong>Due:</strong> Thursday, April 15 at 9:40 AM</p></div>
+    <div class="lab-info"><h4>🎤 Disease Presentation (5%)</h4><p>You and a partner will present a microbial disease to the class live, using PowerPoint. 8 minutes maximum. Cover the introduction, symptoms, treatments, new developments, and references.</p><p style="margin-top:8px;"><strong>Presentation days:</strong> April 20, 22, and 27<br><strong>Slides:</strong> Upload to Canvas before class on your day</p></div>
+    <div class="warn-box">⚠️ Missing your presentation day without a legitimate excuse is a 50% deduction.</div>
+  </div>
+  <div id="tab-clos" class="tab-panel"><p style="font-size:0.86em; color:#666; margin-bottom:16px;">By the end of this course, you should be able to:</p>
+    <ul class="clo-list"><li class="clo-item"><div class="clo-num">1</div><div>Explain the <strong>historical foundations</strong> of microbiology.</div></li><li class="clo-item"><div class="clo-num">2</div><div>Describe the <strong>characteristics and diversity</strong> of microorganisms.</div></li><li class="clo-item"><div class="clo-num">3</div><div>Explain microbial <strong>growth, control, and metabolism</strong>.</div></li><li class="clo-item"><div class="clo-num">4</div><div>Explain microbial <strong>pathogenesis</strong>.</div></li><li class="clo-item"><div class="clo-num">5</div><div>Describe <strong>human diseases</strong> caused by microorganisms.</div></li><li class="clo-item"><div class="clo-num">6</div><div>Recognize the <strong>beneficial functions</strong> of microorganisms.</div></li><li class="clo-item"><div class="clo-num">7</div><div>Explain how microorganisms gain <strong>resistance to antibiotics</strong>.</div></li></ul>
+    <div class="teal-box">Detailed objectives for every chapter are posted on Canvas. Use them as your study guide.</div></div>
+  <div id="tab-materials" class="tab-panel"><p class="section-label">Required</p><div class="materials-grid">
+    <div class="material-item"><span class="mi">📗</span><div><strong>Textbook</strong><br>Tortora, Funke, Case, <em>Microbiology: An Introduction</em>, 13th ed. Any format is fine: new, used, rental, library, or e-book. You do not need to buy Mastering.</div></div>
+    <div class="material-item"><span class="mi">📄</span><div><strong>4 Scantrons (882-E)</strong><br>One per exam. Buy them ahead of time. You do not need them for quizzes.</div></div></div>
+    <p class="section-label">Recommended</p><div class="materials-grid">
+    <div class="material-item"><span class="mi">📓</span><div><strong>Notebook</strong><br>For notes in class.</div></div><div class="material-item"><span class="mi">🖍️</span><div><strong>Colored Pencils</strong><br>For drawing cells and pathways. It really helps.</div></div><div class="material-item"><span class="mi">🃏</span><div><strong>Flashcards</strong><br>This course is vocabulary-heavy. Start them in week 1.</div></div><div class="material-item"><span class="mi">📚</span><div><strong>OpenStax Microbiology</strong><br>A <strong>free</strong> <a href="https://openstax.org/details/books/microbiology" target="_blank">backup textbook</a> when you want a second explanation.</div></div></div></div>
+  <div id="tab-contact" class="tab-panel"><ul class="policy-list">
+    <li><div class="pill-icon" style="background:#e8fafa;">💬</div><div><strong>Pronto DM = fastest response.</strong> <a href="https://app.pronto.io" target="_blank">Open Pronto here.</a> Post class questions in the group chat so everyone benefits. Look for the "Daily Study Question" chat too, posted 3 to 5 times a week.</div></li>
+    <li><div class="pill-icon" style="background:#f5eeff;">📧</div><div><strong>Email: hhartmanhoustman@msmu.edu.</strong> Response within 24 to 72 hours. Please do not email assignments or use ChatGPT to write your email. I want to hear your voice, not a bot&#39;s. :) You do not need to be formal.</div></li>
+    <li><div class="pill-icon" style="background:#fffbe8;">🕐</div><div><strong>Office Hours:</strong> Days, times, and room coming soon. Also by appointment. Come. Seriously. My most successful students show up regularly.</div></li>
+    <li><div class="pill-icon" style="background:#e8fafa;">📅</div><div><strong>Weekend Updates</strong> are posted as Canvas announcements on Thursday or Friday. They cover everything coming the next week. Check them every week.</div></li></ul></div>
+</div>
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+  else document.querySelector('[onclick*="' + name + '"]').classList.add('active');
+}
+</script>
+
+<script>
+  function sendHeight() {
+    var h = document.documentElement.scrollHeight || document.body.scrollHeight;
+    window.parent.postMessage({ iframeHeight: h }, '*');
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() { setTimeout(sendHeight, 100); });
+    });
+    setTimeout(sendHeight, 500);
+    setTimeout(sendHeight, 1500);
+  });
+</script>
+
+<!-- module-nav -->
+<nav class="modnav" id="modnav" aria-label="Module pages">
+  <div class="modnav-card">
+    <div class="modnav-top"><span class="modnav-label">Getting Started module</span><span class="modnav-count">Page 2 of 5</span></div>
+    <div class="modnav-bar"><span style="width:40%"></span></div>
+    <div class="modnav-pages"><a href="page1-meet-dr-h.html"><span class="n">1</span>Meet Dr. H</a><a href="page2-syllabus.html" class="here" aria-current="page"><span class="n">2</span>Syllabus</a><a href="page3-calendar.html"><span class="n">3</span>Calendar</a><a href="page4-how-to-succeed.html"><span class="n">4</span>How to Succeed</a><a href="page5-syllabus-quiz.html"><span class="n">5</span>Syllabus Quiz</a></div>
+    <div class="modnav-btns"><a class="modnav-btn prev" href="page1-meet-dr-h.html"><small>← Back</small>Meet Dr. H</a><a class="modnav-btn next" href="page3-calendar.html"><small>Next page →</small>Calendar</a></div>
+  </div>
+</nav>
+<!-- /module-nav -->
+</body>
+</html>

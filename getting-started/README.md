@@ -1,0 +1,12 @@
+# BIO 3 Microbiology: Getting Started module
+
+Pages for Canvas, hosted on GitHub Pages. Start at `page1-meet-dr-h.html`.
+
+## Before sharing with students
+- Search for "coming soon" in pages 1, 2, and 4 and add office hours and room.
+- In `page5-syllabus-quiz.html`, replace the link marked TODO with the direct Canvas quiz link.
+- Schedule changes go in the `SCH` list near the top of the script in `page3-calendar.html`. Match any change in the syllabus.
+
+## House rules
+- No em dashes anywhere.
+- Lab safety content does not belong here. This is the lecture course.
