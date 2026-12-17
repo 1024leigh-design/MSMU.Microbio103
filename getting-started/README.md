@@ -1,4 +1,4 @@
-# BIO 3 Microbiology: Getting Started module
+# Microbiology: Getting Started module
 
 Pages for Canvas, hosted on GitHub Pages. Start at `page0-start-here.html`.
 
