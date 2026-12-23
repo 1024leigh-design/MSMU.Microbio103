@@ -210,7 +210,7 @@
 <!-- MONTHLY CALENDAR (now also carries unit info via hover) -->
 <div class="card">
   <div class="section-title">Semester at a Glance</div>
-  <p style="font-size:0.83em;color:#666;margin-bottom:12px;text-align:center;">Shaded = class day. Faded = that unit's week but no class that day. Gold outline = exam. Hover any colored day to see what that unit covers.</p>
+  <p style="font-size:0.83em;color:#666;margin-bottom:12px;text-align:center;">Shaded = class day. Faded = that unit's week but no class that day. Gold outline = exam. Grey = no school (holidays, spring break, study days). Hover any colored day to see what that unit covers.</p>
   <div class="cal-grids" id="calGrids"></div>
   <div class="unit-legend" style="margin-top:14px;justify-content:center;">
     <div class="ul-item"><div class="ul-dot" style="background:var(--u1)"></div>Unit 1</div>
@@ -218,6 +218,7 @@
     <div class="ul-item"><div class="ul-dot" style="background:var(--u3)"></div>Unit 3</div>
     <div class="ul-item"><div class="ul-dot" style="background:var(--u4)"></div>Unit 4</div>
     <div class="ul-item"><div class="ul-dot" style="background:#2c3e6e"></div>Finals Week</div>
+    <div class="ul-item"><div class="ul-dot" style="background:#efefef;border:1px solid #ccc"></div>No School</div>
     <div class="ul-item"><div class="ul-dot" style="outline:2px solid #e2b900;outline-offset:-2px;background:var(--u2)"></div>Exam</div>
   </div>
 </div>
@@ -292,6 +293,19 @@ const U = {
   "desc": "The final exam IS cumulative. It covers the whole semester."
  }
 };
+
+// ─── DAYS OFF (grey on the calendar) ────────────────────
+// From the MSMU 2026-2027 Academic Calendar, traditional undergraduate program.
+const OFF = {};
+[["2027-01-18","2027-01-18","Martin Luther King Jr. Holiday"],
+ ["2027-02-15","2027-02-15","Presidents' Day"],
+ ["2027-03-08","2027-03-12","Spring Break"],
+ ["2027-03-26","2027-03-29","Good Friday to Easter Monday"],
+ ["2027-04-29","2027-05-03","Study Days"]].forEach(function(r){
+  for(let d=new Date(r[0]+'T00:00:00');d<=new Date(r[1]+'T00:00:00');d.setDate(d.getDate()+1)){
+    OFF[`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`]=r[2];
+  }
+});
 
 const SCH = [
   {"wk": 1, "date": "2027-01-12", "unit": "u1", "lec": "Introduction, The Microbial World and You", "ch": "Chapter 1", "lab": "", "labDesc": "", "due": [], "types": []},
@@ -421,7 +435,7 @@ function renderCalGrids(){
       if(dt<semStart){cls+=' pre-sem';}
       else if(dt>=new Date(2027,4,4)&&dt<=new Date(2027,4,7)){cls+=' finals-day';}
       else if(dt>semEnd){cls+=' blank-after';}
-      else if(ds>='2027-03-08'&&ds<='2027-03-12'||ds==='2027-04-29'){cls+=' closed-day';}
+      else if(OFF[ds]){cls+=' closed-day';}
       else if(info){
         cls+=info.unit==='closed'?' closed-day':' '+info.unit;
         unitKey=info.unit==='closed'?null:info.unit;
@@ -433,7 +447,8 @@ function renderCalGrids(){
         else cls+=' pre-sem';
       }
       const hoverAttrs=unitKey?` class="${cls}${extra} hoverable" onmouseenter="showCalTooltip(event,'${unitKey}')" onmousemove="positionTooltip(event)" onmouseleave="hideCalTooltip()"`:` class="${cls}${extra}"`;
-      cells+=`<div${hoverAttrs}>${d}</div>`;
+      const offTitle=OFF[ds]&&!unitKey?` title="${OFF[ds]}: no school"`:'';
+      cells+=`<div${hoverAttrs}${offTitle}>${d}</div>`;
     }
     return `<div class="month-grid"><div class="month-header">${mo.name}</div><div class="month-days">${heads}${cells}</div></div>`;
   }).join('');
